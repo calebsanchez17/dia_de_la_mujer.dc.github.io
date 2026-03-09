@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ustedes</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff9ff3,#c56cf0);
+overflow:hidden;
+}
+
+/* PANTALLA INICIAL */
+
+.inicio{
+position:fixed;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#ff9ff3,#c56cf0);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+z-index:10;
+}
+
+.inicio h1{
+margin-bottom:20px;
+font-size:30px;
+}
+
+input{
+padding:10px;
+border:none;
+border-radius:8px;
+margin-top:10px;
+font-size:16px;
+}
+
+.ingresar{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:white;
+color:#c56cf0;
+cursor:pointer;
+}
+
+/* FLORES */
+
+.flor{
+position:fixed;
+top:-10px;
+font-size:18px;
+animation:caer linear infinite;
+opacity:0.7;
+}
+
+@keyframes caer{
+to{
+transform:translateY(110vh);
+}
+}
+
+/* TARJETA */
+
+.carta{
+display:none;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+padding:40px;
+border-radius:18px;
+width:350px;
+text-align:center;
+color:white;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+animation:entrada 1.5s ease;
+}
+
+@keyframes entrada{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+h1{
+font-size:26px;
+margin-bottom:15px;
+}
+
+p{
+font-size:17px;
+line-height:1.6;
+}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:white;
+color:#c56cf0;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* POPUP */
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+display:none;
+align-items:center;
+justify-content:center;
+}
+
+.popup-content{
+background:white;
+color:#444;
+padding:40px;
+border-radius:15px;
+max-width:350px;
+text-align:center;
+animation:zoom 0.6s;
+}
+
+@keyframes zoom{
+from{transform:scale(0.6);}
+to{transform:scale(1);}
+}
+
+.popup h2{
+color:#d63384;
+margin-bottom:10px;
+}
+
+.cerrar{
+margin-top:15px;
+padding:8px 18px;
+background:#d63384;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSICA -->
+<audio id="musica" loop>
+<source src="mp3.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PANTALLA INICIAL -->
+
+<div class="inicio" id="inicio">
+
+<h1>🌸 Feliz Día de la Mujer<br>Para mis Jugadoras del DC 🌸</h1>
+
+<p>Ingresa tu nombre:</p>
+
+<input type="text" id="nombre" placeholder="Escribe tu nombre">
+
+<button class="ingresar" onclick="entrar()">Entrar</button>
+
+</div>
+
+<!-- TARJETA -->
+
+<div class="carta" id="carta">
+
+<h1 id="saludo"></h1>
+
+<p id="mensaje">
+Hoy quiero recordarles lo increíbles que son.  
+Su fuerza, su alegría y su manera de iluminar el mundo hacen todo mejor.  
+Gracias por su amistad y por cada momento compartido. 💜
+</p>
+
+<button onclick="abrirCarta()">Abrir carta</button>
+
+</div>
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+
+<div class="popup-content">
+
+<h2 id="tituloPopup"></h2>
+
+<p>
+Que nunca olvides lo valiosa, fuerte e increíble que eres.  
+El mundo es más bonito gracias a ti. ✨
+</p>
+
+<button class="cerrar" onclick="cerrarCarta()">Cerrar</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* FLORES */
+
+for(let i=0;i<15;i++){
+let flor=document.createElement("div");
+flor.className="flor";
+flor.innerHTML="🌸";
+flor.style.left=Math.random()*100+"%";
+flor.style.animationDuration=(5+Math.random()*5)+"s";
+document.body.appendChild(flor);
+}
+
+/* ENTRAR CON NOMBRE */
+
+function entrar(){
+
+let nombre=document.getElementById("nombre").value;
+
+if(nombre==""){
+alert("Escribe tu nombre");
+return;
+}
+
+document.getElementById("inicio").style.display="none";
+document.getElementById("carta").style.display="block";
+
+document.getElementById("saludo").innerHTML="🌸 Feliz Día de la Mujer, "+nombre+" 💜";
+
+document.getElementById("tituloPopup").innerHTML="💜 Para ti "+nombre;
+
+/* iniciar musica */
+
+document.getElementById("musica").play();
+
+}
+
+/* POPUP */
+
+function abrirCarta(){
+document.getElementById("popup").style.display="flex";
+}
+
+function cerrarCarta(){
+document.getElementById("popup").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
